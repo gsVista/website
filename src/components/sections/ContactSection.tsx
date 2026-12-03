@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   Mail,
   Phone,
@@ -21,8 +21,10 @@ export default function ContactSection() {
     inquiryType: "Contract / Project Inquiry",
     budget: "",
     message: "",
+    website: "",
   });
 
+  const formStartedAt = useRef(Date.now());
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -38,7 +40,10 @@ export default function ContactSection() {
     setErrorMsg("");
 
     try {
-      await apiSend("/api/contact", "POST", formData);
+      await apiSend("/api/contact", "POST", {
+        ...formData,
+        startedAt: formStartedAt.current,
+      });
       setSubmitted(true);
       setErrorMsg("");
     } catch (error) {
@@ -155,6 +160,7 @@ export default function ContactSection() {
                     <button
                       onClick={() => {
                         setSubmitted(false);
+                        formStartedAt.current = Date.now();
                         setFormData({
                           name: "",
                           email: "",
@@ -163,6 +169,7 @@ export default function ContactSection() {
                           inquiryType: "Contract / Project Inquiry",
                           budget: "",
                           message: "",
+                          website: "",
                         });
                       }}
                       className="px-4 py-2 rounded-md bg-surface-2 hover:bg-surface-2 text-ink text-xs font-medium transition-colors"
@@ -173,6 +180,25 @@ export default function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot: invisible to people, usually filled by bots. */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                  >
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) =>
+                        setFormData({ ...formData, website: e.target.value })
+                      }
+                    />
+                  </div>
+
                   <div>
                     <h3 className="text-lg font-semibold text-ink">
                       Submit a Project Inquiry / Request for Proposal

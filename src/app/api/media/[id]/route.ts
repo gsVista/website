@@ -20,6 +20,9 @@ export async function GET(
         "Content-Length": String(file.data.length),
         "Cache-Control": "public, max-age=31536000, immutable",
         "Content-Disposition": "inline",
+        // Uploaded SVGs must never execute scripts when opened directly.
+        "Content-Security-Policy": "sandbox; default-src 'none'",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch {

@@ -14,6 +14,48 @@ export function serverError(error: unknown) {
   return jsonError(message, 500);
 }
 
+export function rateLimited(retryAfterSeconds: number) {
+  return NextResponse.json(
+    {
+      success: false,
+      error: "Too many requests. Please wait a moment and try again.",
+    },
+    {
+      status: 429,
+      headers: { "Retry-After": String(Math.max(1, retryAfterSeconds)) },
+    },
+  );
+}
+
+/** Best-effort client IP, using the headers Vercel sets. */
+export function getClientIp(req: NextRequest): string {
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
+  return "unknown";
+}
+
+/**
+ * Rejects cross-site browser requests to mutation endpoints. SameSite=Lax
+ * cookies already block most CSRF, but this adds a second check for endpoints
+ * that rely on an admin session.
+ */
+export function requireSameOrigin(req: NextRequest): NextResponse | null {
+  const origin = req.headers.get("origin");
+  if (!origin) return null; // Non-browser clients and same-origin GETs.
+  try {
+    const originHost = new URL(origin).host;
+    const requestHost = req.headers.get("host") || req.nextUrl.host;
+    if (originHost !== requestHost) {
+      return jsonError("Cross-origin request rejected", 403);
+    }
+  } catch {
+    return jsonError("Invalid request origin", 403);
+  }
+  return null;
+}
+
 export async function requireAdmin(): Promise<NextResponse | null> {
   if (!(await isAdmin())) return jsonError("Unauthorized access", 401);
   return null;
@@ -46,6 +88,9 @@ export function createResourceRoute(config: ResourceConfig) {
   };
 
   const write = async (req: NextRequest) => {
+    const crossOrigin = requireSameOrigin(req);
+    if (crossOrigin) return crossOrigin;
+
     const denied = await requireAdmin();
     if (denied) return denied;
 
@@ -91,6 +136,9 @@ export function createResourceRoute(config: ResourceConfig) {
   const POST = async (req: NextRequest) => write(req);
   const PUT = async (req: NextRequest) => write(req);
   const DELETE = async (req: NextRequest) => {
+    const crossOrigin = requireSameOrigin(req);
+    if (crossOrigin) return crossOrigin;
+
     const denied = await requireAdmin();
     if (denied) return denied;
 

@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { jsonError, requireAdmin, serverError } from "@/lib/api";
+import {
+  jsonError,
+  requireAdmin,
+  requireSameOrigin,
+  serverError,
+} from "@/lib/api";
 import { ensureDatabase, getSql } from "@/lib/db";
 
 const MAX_BYTES = 4 * 1024 * 1024; // Vercel function payload limit is ~4.5 MB
@@ -16,6 +21,9 @@ const ALLOWED_TYPES = new Set([
 ]);
 
 export async function POST(req: NextRequest) {
+  const crossOrigin = requireSameOrigin(req);
+  if (crossOrigin) return crossOrigin;
+
   const denied = await requireAdmin();
   if (denied) return denied;
 

@@ -128,6 +128,11 @@ const SCHEMA_STATEMENTS = [
     size INTEGER NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
+  `CREATE TABLE IF NOT EXISTS gsvista_rate_limits (
+    "key" TEXT PRIMARY KEY,
+    count INTEGER NOT NULL DEFAULT 0,
+    window_start TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
 ];
 
 let readyPromise: Promise<void> | null = null;
