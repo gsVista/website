@@ -1,15 +1,26 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Shield, Lock, FileText, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | gsVista",
+  description:
+    "How gsVista collects, uses, and protects project data, inquiry details, and website information.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-surface text-ink flex flex-col">
       <Navbar />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
+      <main
+        id="main-content"
+        className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24"
+      >
         {/* Back Link */}
         <div className="mb-8">
           <Link

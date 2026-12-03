@@ -17,6 +17,7 @@ export const metadata = {
     "Pricing & Engagement Models | gsVista - Leveraging Geospatial Intelligence",
   description:
     "Transparent geospatial analysis packages, project-based scoping, and dedicated monthly GIS retainers for commercial companies and institutions.",
+  alternates: { canonical: "/pricing" },
 };
 
 export default function PricingPage() {
@@ -25,7 +26,7 @@ export default function PricingPage() {
       {/* Navigation */}
       <Navbar />
 
-      <main className="flex-1 pt-24">
+      <main id="main-content" className="flex-1 pt-24">
         {/* Page Header */}
         <section className="py-14 bg-surface border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

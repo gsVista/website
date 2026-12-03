@@ -1,15 +1,26 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, FileText, CheckCircle2, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "Terms of Engagement | gsVista",
+  description:
+    "gsVista engagement terms covering project scoping, deliverables, revisions, data handling, and payment.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsOfEngagementPage() {
   return (
     <div className="min-h-screen bg-surface text-ink flex flex-col">
       <Navbar />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
+      <main
+        id="main-content"
+        className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24"
+      >
         {/* Back Link */}
         <div className="mb-8">
           <Link

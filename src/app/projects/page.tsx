@@ -10,6 +10,7 @@ export const metadata = {
     "Case Studies & Past Work | gsVista - Leveraging Geospatial Intelligence",
   description:
     "Browse verified geospatial case studies, satellite remote sensing deliverables, flood vulnerability modeling, and agricultural NDVI assessments by gsVista.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
@@ -18,7 +19,7 @@ export default function ProjectsPage() {
       {/* Navigation */}
       <Navbar />
 
-      <main className="flex-1 pt-24">
+      <main id="main-content" className="flex-1 pt-24">
         {/* Page Header */}
         <section className="py-14 bg-surface border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
