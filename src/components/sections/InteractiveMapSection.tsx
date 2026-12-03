@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import InteractiveMap from "@/components/map/InteractiveMap";
+import LazyInteractiveMap from "@/components/map/LazyInteractiveMap";
 import { Compass } from "lucide-react";
 
 export default function InteractiveMapSection() {
@@ -29,7 +29,7 @@ export default function InteractiveMapSection() {
         </div>
 
         {/* Embedded Interactive Map */}
-        <InteractiveMap />
+        <LazyInteractiveMap />
 
         {/* Custom layers call to action */}
         <div className="mt-4 flex justify-end text-xs">

@@ -70,6 +70,8 @@ export default function PastWorkSection() {
                   <img
                     src={project.coverImage}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300 opacity-80 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
@@ -161,6 +163,8 @@ export default function PastWorkSection() {
                 <img
                   src={selectedProject.coverImage}
                   alt={selectedProject.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

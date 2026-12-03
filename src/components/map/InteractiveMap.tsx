@@ -435,7 +435,12 @@ export default function InteractiveMap() {
       }`}
     >
       {/* Map Canvas */}
-      <div ref={mapContainer} className="w-full h-full" />
+      <div
+        ref={mapContainer}
+        role="region"
+        aria-label="Interactive map of gsVista project layers"
+        className="w-full h-full"
+      />
 
       {/* Top Left: Basemap Switcher */}
       <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 p-1 bg-paper/90 backdrop-blur-sm border border-line rounded-lg shadow-md">
